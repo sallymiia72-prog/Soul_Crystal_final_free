@@ -7967,13 +7967,18 @@ html body #siteTop #activator-about #sc220-method-menu a.sc284-youtube-inside{ma
 <p class="soul-site-tagline soul-platform-tagline">ИНФОРМАЦИОННО-ТЕХНОЛОГИЧЕСКАЯ ПЛАТФОРМА</p>
 <div class="soul-platform-under-tagline v33-copy"><span class="sc248-intro">объединяющая в себе:</span><span class="num"><strong class="sc242-keyword">КВАНТОВУЮ НУМЕРОЛОГИЮ</strong><br/>для расчёта</span><span class="tech"><strong class="sc242-keyword">КВАНТОВУЮ ТЕХНОЛОГИЮ</strong><br/>для активации</span></div>
 </div>
-<section class="day-energy-shell day-energy-outside" id="dayEnergyShell"><script>(function(){
+<section class="day-energy-shell day-energy-outside" id="dayEnergyShell"><script>
+function scForecastFold12(n){
+  n=Math.abs(Number(n))||0;
+  if(n===0)return 12;
+  while(n>12)n=String(n).split("").reduce(function(s,d){return s+Number(d)},0);
+  return n;
+}
+(function(){
 var HEX={1:"#d61f2c",2:"#ee7415",3:"#d3ac00",4:"#70ba25",5:"#087940",6:"#00a99d",7:"#042e73",8:"#55a7d6",9:"#5336b5",10:"#9b4dcc",11:"#cb247c",12:"#df7da6"};
-function reduce9(n){n=Math.abs(Number(n))||0;while(n>9)n=String(n).split("").reduce(function(s,d){return s+Number(d)},0);return n}
-function fold12(n){n=Math.abs(Number(n))||0;if(n===0)return 12;if(n<=12)return n;while(n>9)n=String(n).split("").reduce(function(s,d){return s+Number(d)},0);return n}
 var now=new Date(),day=now.getDate(),month=now.getMonth()+1,year=now.getFullYear(),ys=String(year);
-var full=day+month+Number(ys.slice(0,2))+reduce9(Number(ys.slice(2)));
-var earth=fold12(full);
+var full=day+month+Number(ys.slice(0,2))+scForecastFold12(Number(ys.slice(2)));
+var earth=scForecastFold12(full);
 var hex=HEX[earth]||"#70ba25";
 var h=hex.replace("#","");
 var rgb=parseInt(h.slice(0,2),16)+","+parseInt(h.slice(2,4),16)+","+parseInt(h.slice(4,6),16);
@@ -7993,19 +7998,32 @@ shell.style.setProperty("--day-rgb",rgb);
 </button>
 <div class="day-energy-detail" id="dayEnergyDetail">
 <button aria-label="Свернуть прогноз энергии" class="day-energy-close-v203" id="dayEnergyCloseV203" type="button">✕ <span id="dayEnergyCloseLabelV203">Свернуть прогноз</span></button>
+<style id="sc-forecast-calendar-style">
+#dayEnergyShell .sc-forecast-calendar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 15px;padding:12px;border:1px solid #9877bd;border-radius:15px;background:#261340;color:#fff1d3;font-size:16px}
+#dayEnergyShell .sc-forecast-calendar label{flex:1 0 100%;font-weight:650}
+#dayEnergyShell .sc-forecast-calendar input,#dayEnergyShell .sc-forecast-calendar button{font:inherit;min-height:44px;min-width:0;border:1px solid #b296da;border-radius:9px;background:#39215b;color:#fff4dc;padding:7px 10px;box-sizing:border-box}
+#dayEnergyShell .sc-forecast-calendar input{flex:1 1 140px;color-scheme:dark}
+#dayEnergyShell .sc-forecast-calendar button{flex:0 0 auto;cursor:pointer}
+#dayEnergyShell .sc-forecast-calendar :focus-visible{outline:2px solid #ffe18e;outline-offset:2px}
+</style>
+<div class="sc-forecast-calendar">
+<label for="scForecastDate" id="scForecastDateLabel">Выбрать дату</label>
+<input type="date" id="scForecastDate" min="0001-01-01" max="9999-12-31" autocomplete="off">
+<button type="button" id="scForecastToday">Сегодня</button>
+</div>
 <div class="day-energy-card">
 <div class="day-energy-main" id="dayEnergyMain">—</div>
 <div class="day-energy-level" id="dayEnergyLevel">—</div>
 <p class="day-energy-copy" id="dayEnergyCopy"></p>
 <div class="day-energy-rec">
-<strong>Рекомендации на сегодня</strong>
+<strong id="scForecastRecommendationTitle">Рекомендации на сегодня</strong>
 <p id="dayEnergyRecommendation"></p>
 <span class="day-energy-support" id="dayEnergySupport"></span>
 </div>
 <div class="day-energy-portal" hidden="" id="dayEnergyPortal"></div>
 <section class="day-mandala-section" id="dayMandalaSection" aria-label="Мандала дня">
   <h3 class="day-mandala-title" id="dayMandalaTitle">Мандала дня</h3>
-  <div class="day-mandala-frame-wrap"><iframe id="dayMandalaFrame" class="day-mandala-iframe" tabindex="-1" loading="eager" title="Мандала дня" sandbox="allow-scripts allow-same-origin" aria-label="Кристаллическая мандала текущей даты"></iframe><img id="dayMandalaStill" class="day-mandala-still" alt="Мандала дня" hidden></div>
+  <div class="day-mandala-frame-wrap"><iframe id="dayMandalaFrame" class="day-mandala-iframe" tabindex="-1" loading="eager" title="Мандала дня" sandbox="allow-scripts allow-same-origin" aria-label="Кристаллическая мандала выбранной даты"></iframe><img id="dayMandalaStill" class="day-mandala-still" alt="Мандала дня" hidden></div>
   <p class="day-mandala-guide" id="dayMandalaGuide">Для лучшей настройки на высшие потоки информации смотрите на мандалу в течение одной-двух минут расфокусированным взглядом.</p>
   <p class="day-mandala-affirmation" id="dayMandalaAffirmation">«Я открываюсь новым потокам Света и Знания этого дня».</p>
   <button type="button" class="day-mandala-download-btn" id="dayMandalaDownloadBtn">Скачать мандалу дня</button>
@@ -9268,13 +9286,26 @@ function updateDayMandalaLanguage(lang){
   const note=document.getElementById("dayMandalaPrerequisite");
   if(note){note.replaceChildren();const strong=document.createElement('strong');strong.textContent=content.important+' ';note.append(strong,document.createTextNode(content.note));}
 }
+function scForecastDate(){
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const today=String(now.getFullYear()).padStart(4,'0')+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  const field=document.getElementById('scForecastDate');
+  if(field&&!field.value)field.value=today;
+  const entered=field?.value;
+  const iso=entered && /^\d{4}-\d{2}-\d{2}$/.test(entered) && field.validity.valid?entered:today;
+  const [ys,month,day]=iso.split('-');
+  return {iso,today,ys,year:Number(ys),month:Number(month),day:Number(day),isToday:iso===today};
+}
+let scDayMandalaRevision=0;
 function renderDayMandala(){
   const frame=document.getElementById("dayMandalaFrame");
   if(!frame || typeof getMandalaHtml!=="function" || typeof profile!=="function")return;
-  const today=new Date();
-  const yyyy=today.getFullYear(),mm=today.getMonth()+1,dd=today.getDate();
-  const iso=`${yyyy}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+  const {iso,year:yyyy,month:mm,day:dd}=scForecastDate();
   if(frame.dataset.dayMandalaIso===iso)return;
+  const revision=++scDayMandalaRevision;
+  const isCurrent=()=>revision===scDayMandalaRevision&&frame.dataset.dayMandalaIso===iso;
+  const wrap=frame.closest('.day-mandala-section');
+  if(wrap)wrap.hidden=false;
   // A new calendar day needs a fresh image; the old cached one is discarded.
   const still=document.getElementById('dayMandalaStill');
   if(still){still.hidden=true;still.removeAttribute('src');}
@@ -9306,13 +9337,14 @@ function renderDayMandala(){
     // rather than loading it lazily exactly when the user scrolls down to it.
     // Turn the result into one static PNG and unload the iframe once prepared.
     frame.onload=()=>{
-      if(frame.dataset.dayMandalaIso!==iso || !frame.srcdoc)return;
+      if(!isCurrent() || !frame.srcdoc)return;
       setTimeout(()=>{
-        if(frame.dataset.dayMandalaIso!==iso || !frame.srcdoc)return;
+        if(!isCurrent() || !frame.srcdoc)return;
         scDayMandalaPrepare().then(result=>{
           const image=document.getElementById('dayMandalaStill');
-          if(!image || frame.dataset.dayMandalaIso!==iso || !result.url)return;
+          if(!image || !isCurrent() || !result.url)return;
           image.onload=()=>{
+            if(!isCurrent())return;
             image.hidden=false;
             frame.style.display='none';
             // Release the entire embedded SVG document and its animations.
@@ -9326,7 +9358,7 @@ function renderDayMandala(){
     frame.srcdoc=rawHtml;
   }catch(error){
     console.warn("Daily mandala rendering unavailable",error);
-    const wrap=frame.closest(".day-mandala-section");
+    delete frame.dataset.dayMandalaIso;
     if(wrap)wrap.hidden=true;
   }
 }
@@ -9335,8 +9367,7 @@ function renderDayMandala(){
 const SC_DAY_MANDALA_EXPORT={iso:null,blob:null,url:null,promise:null};
 function scDayMandalaLang(){return window.SoulI18n?.language||'ru';}
 function scDayMandalaFileName(){
-  const d=new Date(),p=v=>String(v).padStart(2,'0');
-  return `Mandala-Day-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.png`;
+  return `Mandala-Day-${scForecastDate().iso}.png`;
 }
 function scDayMandalaMessages(){
   const all={
@@ -9357,6 +9388,8 @@ function scDayMandalaPrepare(){
   if(SC_DAY_MANDALA_EXPORT.iso!==iso){scDayMandalaDiscardOld();SC_DAY_MANDALA_EXPORT.iso=iso;}
   if(SC_DAY_MANDALA_EXPORT.blob)return Promise.resolve(SC_DAY_MANDALA_EXPORT);
   if(SC_DAY_MANDALA_EXPORT.promise)return SC_DAY_MANDALA_EXPORT.promise;
+  const revision=scDayMandalaRevision;
+  const stale=()=>revision!==scDayMandalaRevision||f.dataset.dayMandalaIso!==iso;
   SC_DAY_MANDALA_EXPORT.promise=(async()=>{
     const w=f.contentWindow;
     if(!w || typeof w.svgImage!=='function')throw new Error('Mandala image renderer not ready');
@@ -9379,12 +9412,13 @@ function scDayMandalaPrepare(){
     }
     c.drawImage(img,0,0,900,900);
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(v=>v?resolve(v):reject(new Error('PNG export unavailable')),'image/png'));
-    SC_DAY_MANDALA_EXPORT.blob=blob;
-    SC_DAY_MANDALA_EXPORT.url=URL.createObjectURL(blob);
     // Free large pixel buffers promptly on low-memory Android devices.
     canvas.width=1;canvas.height=1;
+    if(stale())throw new Error('Forecast date changed');
+    SC_DAY_MANDALA_EXPORT.blob=blob;
+    SC_DAY_MANDALA_EXPORT.url=URL.createObjectURL(blob);
     return SC_DAY_MANDALA_EXPORT;
-  })().catch(e=>{SC_DAY_MANDALA_EXPORT.promise=null;throw e;});
+  })().catch(e=>{if(!stale())SC_DAY_MANDALA_EXPORT.promise=null;throw e;});
   return SC_DAY_MANDALA_EXPORT.promise;
 }
 function scDayMandalaLocalMode(){
@@ -9452,8 +9486,10 @@ function scDayMandalaDownloadClick(event){
     }else{scDayMandalaDirectDownload();}
     return;
   }
+  const revision=scDayMandalaRevision;
   scDayMandalaOpenPreview(true);
-  scDayMandalaPrepare().then(()=>scDayMandalaOpenPreview()).catch(e=>{
+  scDayMandalaPrepare().then(()=>{if(revision===scDayMandalaRevision)scDayMandalaOpenPreview();}).catch(e=>{
+    if(revision!==scDayMandalaRevision)return;
     console.warn('Daily mandala export failed',e);
     const m=scDayMandalaMessages(),root=scDayMandalaSavePanel();
     root.querySelector('.sc-day-save-message').textContent=m.error;
@@ -9469,11 +9505,9 @@ function scDayMandalaDownloadClick(event){
 function renderEnergyOfDay(){
   const uk=window.SoulI18n?.language==="uk";
   const en=window.SoulI18n?.language==="en";
-  const now=new Date();
-  const day=now.getDate(), month=now.getMonth()+1, year=now.getFullYear();
-  const ys=String(year);
-  const full=day + month + Number(ys.slice(0,2)) + reduce9(Number(ys.slice(2)));
-  const earth=fold12(full);
+  const {day,month,ys,isToday}=scForecastDate();
+  const full=day + month + Number(ys.slice(0,2)) + scForecastFold12(Number(ys.slice(2)));
+  const earth=scForecastFold12(full);
   const e=ENERGY[earth];
   const lvl=LEVELS.find(x=>full>=x.min && full<=x.max) || null;
 
@@ -9486,7 +9520,12 @@ function renderEnergyOfDay(){
 
   const pad=n=>String(n).padStart(2,"0");
   const dayBtnDate=document.getElementById("dayEnergyButtonDate");
-  if(dayBtnDate) dayBtnDate.textContent=`${pad(day)}.${pad(month)}.${String(year).slice(-2)}`;
+  if(dayBtnDate) dayBtnDate.textContent=`${pad(day)}.${pad(month)}.${isToday?ys.slice(-2):ys}`;
+  const calendarWords=en?['Choose a date','Today','Recommendations for this date','Recommendations for Today','Crystal mandala for the selected date']:uk?['Обрати дату','Сьогодні','Рекомендації на цю дату','Рекомендації на сьогодні','Кришталева мандала обраної дати']:['Выбрать дату','Сегодня','Рекомендации на эту дату','Рекомендации на сегодня','Кристаллическая мандала выбранной даты'];
+  document.getElementById('scForecastDateLabel').textContent=calendarWords[0];
+  document.getElementById('scForecastToday').textContent=calendarWords[1];
+  document.getElementById('scForecastRecommendationTitle').textContent=calendarWords[isToday?3:2];
+  document.getElementById('dayMandalaFrame')?.setAttribute('aria-label',calendarWords[4]);
   document.getElementById("dayEnergyMain").innerHTML=`${uk?"Енергія дня":(en?"Energy of the Day":"Энергия дня")}<br><span>${full} (${earth})</span>`;
   const planeIndex=Math.max(0,Math.min(5,Math.floor((full-1)/12)));
   const planeNamesRU=["Физический план","Астральный план","Ментальный план","Каузальный план","Буддхический план","Атмический план"];
@@ -12053,6 +12092,18 @@ if(dayEnergyToggle && dayEnergyShell){
     if(open)renderDayMandala();
   };
 }
+const scForecastDateField=document.getElementById('scForecastDate');
+function scUpdateForecastDate(){
+  const savePanel=document.getElementById('scDayMandalaSaveOverlay');
+  if(savePanel)savePanel.hidden=true;
+  renderEnergyOfDay();
+  if(dayEnergyShell?.classList.contains('open'))renderDayMandala();
+}
+scForecastDateField?.addEventListener('change',scUpdateForecastDate);
+document.getElementById('scForecastToday')?.addEventListener('click',()=>{
+  if(scForecastDateField)scForecastDateField.value=scForecastDate().today;
+  scUpdateForecastDate();
+});
 renderEnergyOfDay();
 
 
